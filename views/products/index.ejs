@@ -1,0 +1,45 @@
+<%- include('../partials/header', { pageTitle: 'All Products' }) %>
+<%- include('../partials/navbar') %>
+
+<main class="page-main">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Products</h1>
+      <p class="page-subtitle"><%= products.length %> item<%= products.length !== 1 ? 's' : '' %> in the vault</p>
+    </div>
+    <a href="/products/new" class="btn btn-primary">+ Add Product</a>
+  </div>
+
+  <%- include('../partials/flash') %>
+
+  <% if (products.length === 0) { %>
+    <div class="empty-state">
+      <div class="empty-icon">◈</div>
+      <h2>No products yet</h2>
+      <p>Add your first product to get started.</p>
+      <a href="/products/new" class="btn btn-primary">Add Product</a>
+    </div>
+  <% } else { %>
+    <div class="products-grid">
+      <% for (let product of products) { %>
+        <div class="product-card">
+          <div class="product-card-body">
+            <h3 class="product-name"><%= product.productName %></h3>
+            <p class="product-price">₹ <%= product.price.toLocaleString('en-IN') %></p>
+            <p class="product-desc">
+              <%= product.description ? product.description.substring(0, 80) + (product.description.length > 80 ? '…' : '') : 'No description provided.' %>
+            </p>
+          </div>
+          <div class="product-card-footer">
+            <span class="product-date">
+              <%= new Date(product.createdAt).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) %>
+            </span>
+            <a href="/products/<%= product._id %>" class="btn btn-outline-sm">View →</a>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

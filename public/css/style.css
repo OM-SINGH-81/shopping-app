@@ -1,0 +1,465 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  color: #222;
+  background: #f5f5f5;
+}
+
+a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Navbar */
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #ccc;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand a {
+  font-weight: bold;
+  font-size: 18px;
+  color: #222;
+}
+
+.brand-icon {
+  display: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-link {
+  color: #444;
+  font-size: 14px;
+}
+
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-pill {
+  font-size: 14px;
+  color: #444;
+}
+
+.user-dot {
+  display: none;
+}
+
+/* Buttons */
+.btn,
+.btn-primary,
+.btn-outline,
+.btn-ghost,
+.btn-danger,
+.btn-primary-sm,
+.btn-outline-sm {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 14px;
+  border: 1px solid #aaa;
+  background: #fff;
+  color: #222;
+  cursor: pointer;
+  border-radius: 3px;
+  text-decoration: none;
+}
+
+.btn-primary,
+.btn-primary-sm {
+  background: #0066cc;
+  color: #fff;
+  border-color: #0055aa;
+}
+
+.btn-danger {
+  background: #fff;
+  color: #cc0000;
+  border-color: #cc0000;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: #555;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Flash */
+.flash {
+  padding: 8px 12px;
+  margin-bottom: 15px;
+  border-radius: 3px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flash-success {
+  background: #dff0d8;
+  border: 1px solid #c3e6cb;
+  color: #2d6a2d;
+}
+
+.flash-error {
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+.flash-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.form-group input:disabled {
+  background: #eee;
+  cursor: not-allowed;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.form-hint {
+  font-size: 12px;
+  color: #888;
+  margin-top: 3px;
+}
+
+.locked-hint {
+  color: #c07000;
+}
+
+.required {
+  color: red;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* Auth page */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: 40px 15px;
+}
+
+.auth-card {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 30px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-header {
+  margin-bottom: 20px;
+}
+
+.auth-header h1 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.auth-header p {
+  color: #666;
+  font-size: 14px;
+}
+
+.auth-switch {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #555;
+}
+
+.auth-form {
+  padding: 0;
+}
+
+/* Main layout */
+.page-main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 25px 20px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  font-size: 22px;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: #666;
+  margin-top: 3px;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 15px;
+  display: flex;
+  gap: 6px;
+}
+
+.breadcrumb a {
+  color: #666;
+}
+
+/* Products table-style list */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 15px;
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 15px;
+}
+
+.product-name {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.product-price {
+  font-size: 15px;
+  color: #0066cc;
+  margin-bottom: 6px;
+}
+
+.product-desc {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.product-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-date {
+  font-size: 12px;
+  color: #999;
+}
+
+/* Show page */
+.show-card {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 25px;
+  max-width: 700px;
+}
+
+.show-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.show-title {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.show-badge {
+  font-size: 11px;
+  color: #999;
+  font-family: monospace;
+}
+
+.show-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.show-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.detail-label {
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.detail-value {
+  font-size: 15px;
+}
+
+.detail-note {
+  font-size: 12px;
+  color: #c07000;
+}
+
+.show-card-back {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+/* Form card */
+.form-card {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 25px;
+  max-width: 560px;
+}
+
+.form-card-header {
+  margin-bottom: 20px;
+}
+
+.form-card-header h1 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.form-card-header p {
+  font-size: 13px;
+  color: #666;
+}
+
+.product-form {
+  padding: 0;
+}
+
+/* Empty / error */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #888;
+}
+
+.empty-icon {
+  display: none;
+}
+
+.empty-state h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #444;
+}
+
+.empty-state p {
+  margin-bottom: 15px;
+}
+
+.error-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.error-code {
+  font-size: 72px;
+  font-weight: bold;
+  color: #ccc;
+}
+
+.error-state h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.error-state p {
+  color: #666;
+  margin-bottom: 15px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 12px;
+  color: #aaa;
+  border-top: 1px solid #ddd;
+  margin-top: 40px;
+}

@@ -1,0 +1,64 @@
+<%- include('../partials/header', { pageTitle: product.productName }) %>
+<%- include('../partials/navbar') %>
+
+<main class="page-main">
+  <div class="breadcrumb">
+    <a href="/products">Products</a>
+    <span>›</span>
+    <span><%= product.productName %></span>
+  </div>
+
+  <%- include('../partials/flash') %>
+
+  <div class="show-card">
+    <div class="show-card-header">
+      <div>
+        <h1 class="show-title"><%= product.productName %></h1>
+        <span class="show-badge">ID: <%= product._id %></span>
+      </div>
+      <div class="show-actions">
+        <a href="/products/<%= product._id %>/edit" class="btn btn-outline">Edit</a>
+        <form action="/products/<%= product._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this product?')">
+          <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="show-body">
+      <div class="detail-row">
+        <div class="detail-item">
+          <span class="detail-label">Product Name</span>
+          <span class="detail-value"><%= product.productName %></span>
+          <span class="detail-note">Cannot be changed after creation</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Price</span>
+          <span class="detail-value price-value">₹ <%= product.price.toLocaleString('en-IN') %></span>
+        </div>
+      </div>
+
+      <div class="detail-item full-width">
+        <span class="detail-label">Description</span>
+        <span class="detail-value desc-value">
+          <%= product.description || 'No description provided.' %>
+        </span>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-item">
+          <span class="detail-label">Created At</span>
+          <span class="detail-value">
+            <%= new Date(product.createdAt).toLocaleString('en-IN', { dateStyle:'long', timeStyle:'short' }) %>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="show-card-back">
+      <a href="/products" class="btn btn-ghost">← Back to Products</a>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
